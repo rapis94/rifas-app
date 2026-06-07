@@ -1,0 +1,58 @@
+input:focus, select:focus, textarea:focus, button:focus {
+    outline: 0;
+}
+
+.entrarIzq{
+    animation: entrarIzq 0.2s ease-out;
+}
+
+@keyframes entrarIzq {
+    0% {
+        opacity: 0;
+        transform: translateX(-100%);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+.search-wrapper {
+  position: relative;
+}
+
+.search-wrapper .item-list .opt {
+  width: 100%;
+  padding: 5px;
+}
+
+
+.search-wrapper .item-list {
+  top: 60px;
+  position: absolute;
+  z-index: 55;
+  width: 100%;
+  overflow-y: auto;
+  transition: all ease-in-out 0.2s;
+  max-height: 150px;
+}
+
+.search-wrapper .item-list.hide {
+  max-height: 0px;
+  overflow: hidden;
+}
+
+
+.foto-gallery {
+    aspect-ratio: 16/9;
+    object-fit: contain;
+    width: 100%;
+
+}
+
+.thumb-gallery {
+    aspect-ratio: 16/9;
+    object-fit: contain;
+    height: 100%;
+}

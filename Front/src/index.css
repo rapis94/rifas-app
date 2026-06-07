@@ -1,0 +1,4 @@
+@import "tailwindcss";
+*{
+  transition: all ease-in-out 0.2s;
+}
