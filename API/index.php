@@ -1,5 +1,7 @@
 <?php
+require './vendor/autoload.php';
 
+require_once './core/mail_sender.php';
 require_once './core/config.php';
 include_once './core/core.php';
 include_once './core/backbone.php';

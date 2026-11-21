@@ -18,6 +18,8 @@ export default function LoginContextProvider({ children }) {
     })
     const decodeToken = async () => {
         if (token) {
+            if(user?.tipoUsuario == 0)
+                return
             const response = await api.post("/admin/auth/tokenDecode");
             if (response.ok) {
                 if (!response?.data?.tipoUsuario) {
@@ -30,6 +32,7 @@ export default function LoginContextProvider({ children }) {
                     return
                 }
                 setUser(response.data);
+                setUsuario(response.data);
                 api.setBranch(response.data.idSucursal);
                 if (location.pathname == "/") {
                     navigator("/dashboard");

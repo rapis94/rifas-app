@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 export default function Visualizer({ setGrid }) {
     const [selected, setSelected] = useState(1);
     const exportVisual = () => {
-        if (selected == 3) return "grid-cols-3"
-        if (selected == 2) return "grid-cols-2"
-        return "grid-cols-1"
+        if (selected == 3) return "lg:grid-cols-3"
+        if (selected == 2) return "lg:grid-cols-2"
+        return "lg:grid-cols-1"
     }
 
     useEffect(() => {

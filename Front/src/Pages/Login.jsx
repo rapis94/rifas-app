@@ -2,7 +2,8 @@ import ButtonCustom from "../components/formElements/Button";
 import InputCustom from "../components/formElements/Input";
 import InputPassword from "../components/formElements/InputPassword";
 import { Tt1, Tt2 } from "../components/layout/titles";
-import wallpaper from "../assets/wallpaper.jpg";
+import wallpaper from "../assets/rifap.jpg";
+import logo from "../assets/rifap-logo.png";
 import { useNavigate } from "react-router-dom";
 import { LoginContext } from "../context/LoginContext";
 import { useContext, useEffect, useState } from "react";
@@ -22,7 +23,16 @@ export default function Login() {
             [e.target.name]: e.target.value
         }))
     ]
+    const invitado = () => {
+        setUser({
+            id: 0,
+            Nombre: "invitado",
+            tipoUsuario: 0,
+            email: ""
+        })
 
+        navigator("/dashboard/");
+    }
     const sendData = async (e) => {
         try {
             e.preventDefault();
@@ -70,16 +80,16 @@ export default function Login() {
             style={{ backgroundImage: `url(${wallpaper})` }}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-white/90 via-white/40 to-white/70" />
-        <div className="relative z-10 mt-4">
-            <Tt1 className="text-center">¡Bienvenido a<br></br> Easy Business Manager!</Tt1>
-            <p className="text-gray-500 w-full max-w-[300px] text-center font-medium">
-                Para comenzar a gestionar su negocio debe iniciar sesión
-            </p>
-            <form onSubmit={sendData} className="w-full max-w-[450px] mt-4 bg-zinc-100 rounded-lg shadow-xl p-4">
+        <div className="relative z-10 mt-4 bg-white/90 p-4 pb-8 rounded-2xl w-full max-w-[600px]">
+            <img src={logo} width={250} className="m-auto"></img>
+
+            <form onSubmit={sendData} className="w-full max-w-[350px] mt-4 bg-zinc-100 rounded-2xl shadow-xl p-4 m-auto">
                 <Tt2 className="text-center">Iniciar Sesión</Tt2>
                 <InputCustom label="Usuario" value={data.email} onChange={(e) => setData(prev => ({ ...prev, email: e.target.value }))}></InputCustom>
                 <InputPassword label="Contraseña" value={data.pass} onChange={(e) => setData(prev => ({ ...prev, pass: e.target.value }))}></InputPassword>
                 <ButtonCustom className="w-full justify-center mt-4">Ingresar</ButtonCustom>
+
+                <ButtonCustom className="w-full justify-center mt-4" variant="invert" type="button" onClick={()=>invitado()}>Ingresar como invitado</ButtonCustom>
             </form>
         </div>
     </div>

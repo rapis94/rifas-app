@@ -1,5 +1,5 @@
 class Api {
-    constructor(endpoint = "https://dev2.vanillasoftworks.com") {
+    constructor(endpoint = "https://api-rifapp.mew.uy") {
         this.endpoint = endpoint;
         this.branch = null;
     }
@@ -123,6 +123,6 @@ class Api {
         }
     }
 }
-export const server = "https://api-mg.mew.uy";
+export const server = "https://api-rifapp.mew.uy";
 export default new Api(server);
 //export default new Api("http://192.168.1.254:83");

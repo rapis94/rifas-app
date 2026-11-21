@@ -24,7 +24,7 @@ try {
     }
 
     $parametros = [];
-    $queryNumeros = "INSERT INTO numeros (idRifa, numero)";
+    $queryNumeros = "INSERT INTO numero (idRifa, numero) VALUES ";
 
     for ($i = 0; $i < $_POST["numeros"]; $i++) {
         if ($i != 0) {

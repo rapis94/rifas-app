@@ -1,17 +1,19 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 
 export default function useDataManager({
   datos = [],
   pagina = 1,
   elementosPorPagina = 10,
-  filtro = () => true,
+  filtro = false,
   sort = null,
   dir = "asc",
   deps = []              // <<--- nuevo
 }) {
   const [datosRender, setDatosRender] = useState([]);
   const [total, setTotal] = useState(0);
-
+  if(!filtro){
+    filtro = useCallback(()=>{ return true},[])
+  }
   useEffect(() => {
     if (!Array.isArray(datos)) { setDatosRender([]); setTotal(0); return; }
 
